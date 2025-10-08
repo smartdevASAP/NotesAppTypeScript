@@ -1,12 +1,12 @@
 import { useAuth } from "./context";
 function Create() {
-  const { setNotes, handleCreate } = useAuth();
+  const { setNoteInput, handleCreate } = useAuth();
   return (
     <div>
       <h1 className="test-3xl font-bold text-gray-500 mb-8">Create Note</h1>
       <input
         type="text"
-        onChange={(e) => setNotes(e.target.value)}
+        onChange={(e) => setNoteInput(e.target.value)}
         className="h-[40px] border-1 border-gray-100 rounded-sm bg-gray-100"
       />{" "}
       <br />

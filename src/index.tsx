@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-
+import { useAuth } from "./context";
 function Index() {
+  const { notes, clearNotes } = useAuth();
   return (
     <>
       <nav className="flex mb-8 justify-between border-b border-gray-200 p-2 items-center">
@@ -15,10 +16,23 @@ function Index() {
         </ul>
       </nav>
       <section>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius,
-        assumenda? Asperiores, commodi, veniam dolores, amet debitis dignissimos
-        expedita eaque corporis numquam quibusdam illo exercitationem eveniet
-        animi fugiat aliquam accusamus excepturi!
+        <h1 className="text-2xl font-bold text-gray-600 text-center p-4 mb-8">
+          Recently Added Notes
+        </h1>
+        {notes.map((note, id) => {
+          return <p key={id}>{note}</p>;
+        })}
+        {notes.length === 0 ? (
+          <p className="text-2xl font-bold">No notes added yet</p>
+        ) : (
+          <p className="text-2xl font-bold">Total added {notes.length}</p>
+        )}
+        <button
+          onClick={() => clearNotes()}
+          className="mt-6 bg-blue-500 p-4 rounded-sm shadow-sm text-white font-bold"
+        >
+          Clear All
+        </button>
       </section>
     </>
   );

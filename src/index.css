@@ -1,1 +1,12 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 👇 You can now safely use custom layers */
+@layer base {
+  /* Example custom base styles */
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
